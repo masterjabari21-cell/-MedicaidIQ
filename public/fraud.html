@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedicaidIQ — Fraud Detection</title>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="sidebar-brand">
+    <a href="/" class="brand-logo">
+      <div class="brand-icon">⬡</div>
+      <div>
+        <div class="brand-name">MedicaidIQ</div>
+        <div class="brand-sub">Intelligence System</div>
+      </div>
+    </a>
+  </div>
+  <nav class="sidebar-nav" id="sidebar-nav-inject"></nav>
+  <div class="sidebar-bottom" id="sidebar-bottom-inject"></div>
+</aside>
+
+<div class="main-wrap">
+  <header class="top-header">
+    <div class="header-title">
+      <h1>Fraud &amp; Anomaly Detection</h1>
+      <p>Provider risk scoring · Claims pattern analysis · Behavioral outliers</p>
+    </div>
+    <div class="header-actions">
+      <div class="header-chip" style="background:var(--red-light);color:var(--red-text);border-color:rgba(220,38,38,0.15)">
+        🔍 3 Critical Flags
+      </div>
+    </div>
+  </header>
+
+  <main class="page-content">
+
+    <!-- KPIs -->
+    <div class="kpi-grid mb-24" id="fraud-kpis">
+      <div class="kpi-card skeleton" style="height:110px"></div>
+      <div class="kpi-card skeleton" style="height:110px"></div>
+      <div class="kpi-card skeleton" style="height:110px"></div>
+      <div class="kpi-card skeleton" style="height:110px"></div>
+    </div>
+
+    <!-- Charts -->
+    <div class="grid-2 mb-24" style="align-items:start">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Fraud Risk Score Timeline</div>
+            <div class="card-sub">Aggregate anomaly score across active providers (24 months)</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="chart-wrap" style="height:220px">
+            <canvas id="fraud-timeline"></canvas>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Claims Volume vs Risk Score</div>
+            <div class="card-sub">High volume + high risk = investigate immediately</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="chart-wrap" style="height:220px">
+            <canvas id="fraud-scatter"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Provider table -->
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Provider Risk Register</div>
+          <div class="card-sub">All active providers sorted by composite risk score</div>
+        </div>
+        <div class="flex gap-8" id="fraud-filter-tabs">
+          <button class="tab-btn active" onclick="filterProviders('all', this)">All</button>
+          <button class="tab-btn" onclick="filterProviders('critical', this)">Critical</button>
+          <button class="tab-btn" onclick="filterProviders('flagged', this)">Flagged</button>
+          <button class="tab-btn" onclick="filterProviders('clean', this)">Clean</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table id="provider-table">
+          <thead><tr>
+            <th>Provider ID</th>
+            <th>Name</th>
+            <th>Specialty</th>
+            <th>Claims</th>
+            <th>Avg Claim</th>
+            <th>Risk Score</th>
+            <th>Status</th>
+          </tr></thead>
+          <tbody>
+            <tr><td colspan="7" style="text-align:center;padding:24px;color:var(--text-3)">Loading…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script src="nav.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script src="app.js"></script>
+<script>
+  let allProviders = [];
+  initFraud().then(providers => { allProviders = providers; });
+
+  function filterProviders(filter, btn) {
+    document.querySelectorAll('#fraud-filter-tabs .tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    let filtered = allProviders;
+    if (filter === 'critical') filtered = allProviders.filter(p => p.risk > 0.8);
+    if (filter === 'flagged')  filtered = allProviders.filter(p => p.risk > 0.5);
+    if (filter === 'clean')    filtered = allProviders.filter(p => p.risk <= 0.3);
+    renderProviderTable(filtered);
+  }
+</script>
+</body>
+</html>

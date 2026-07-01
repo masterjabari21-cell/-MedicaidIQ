@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedicaidIQ — Settings</title>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="sidebar-brand">
+    <a href="/" class="brand-logo">
+      <div class="brand-icon">⬡</div>
+      <div>
+        <div class="brand-name">MedicaidIQ</div>
+        <div class="brand-sub">Intelligence System</div>
+      </div>
+    </a>
+  </div>
+  <nav class="sidebar-nav" id="sidebar-nav-inject"></nav>
+  <div class="sidebar-bottom" id="sidebar-bottom-inject"></div>
+</aside>
+
+<div class="main-wrap">
+  <header class="top-header">
+    <div class="header-title">
+      <h1>Settings</h1>
+      <p>Appearance, display, alerts, and system preferences</p>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-ghost" onclick="resetAllSettings()">↺ Reset to Defaults</button>
+      <button class="btn btn-primary" onclick="saveAll()">✓ Save Changes</button>
+    </div>
+  </header>
+
+  <main class="page-content">
+    <div class="settings-layout">
+
+      <!-- Left nav -->
+      <nav class="settings-sidebar-nav">
+        <a class="settings-nav-item active" href="#appearance" onclick="scrollTo('appearance')">🎨 Appearance</a>
+        <a class="settings-nav-item" href="#display"    onclick="scrollTo('display')">📐 Display</a>
+        <a class="settings-nav-item" href="#alerts"     onclick="scrollTo('alerts')">🔔 Alerts</a>
+        <a class="settings-nav-item" href="#data"       onclick="scrollTo('data')">🗄️ Data</a>
+        <a class="settings-nav-item" href="#datasets"   onclick="scrollTo('datasets')">📊 Datasets</a>
+        <a class="settings-nav-item" href="#privacy"    onclick="scrollTo('privacy')">🔒 Privacy</a>
+        <a class="settings-nav-item" href="#about"      onclick="scrollTo('about')">ℹ️ About</a>
+      </nav>
+
+      <!-- Right content -->
+      <div class="settings-content">
+
+        <!-- ── Appearance ─────────────────────────────── -->
+        <div class="settings-section" id="appearance">
+          <div class="settings-section-header">
+            <h3>🎨 Appearance</h3>
+            <p>Control the look and feel of MedicaidIQ</p>
+          </div>
+
+          <!-- Theme -->
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-label">Theme</div>
+              <div class="setting-desc">Switch between light, dark, or follow your system setting</div>
+            </div>
+            <div class="setting-control">
+              <select class="setting-select" id="s-theme" onchange="applyThemeSetting(this.value)">
+                <option value="light">☀️ Light</option>
+                <option value="dark">🌙 Dark</option>
+                <option value="system">💻 System Default</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Accent Color -->
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-label">Accent Color</div>
+              <div class="setting-desc">Sets the primary brand color used across the interface</div>
+            </div>
+            <div class="setting-control">
+              <div class="color-swatches" id="accent-swatches">
+                <div class="color-swatch active" data-accent="forest" style="background:#1A7A4A" title="Forest Green" onclick="setAccent('forest')"></div>
+                <div class="color-swatch" data-accent="ocean"  style="background:#1558C8" title="Ocean Blue"   onclick="setAccent('ocean')"></div>
+                <div class="color-swatch" data-accent="ember"  style="background:#B84A10" title="Ember"        onclick="setAccent('ember')"></div>
+                <div class="color-swatch" data-accent="plum"   style="background:#6830C9" title="Plum"         onclick="setAccent('plum')"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Font Size -->
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-label">Text Size</div>
+              <div class="setting-desc">Adjust the base font size across all pages</div>
+            </div>
+            <div class="setting-control">
+              <select class="setting-select" id="s-fontSize" onchange="applyFontSizeSetting(this.value)">
+                <option value="small">Small</option>
+                <option value="medium" selected>Medium (default)</option>
+                <option value="large">Large</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Sidebar style -->
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-label">Sidebar Background</div>
+              <div class="setting-desc">Choose between dark (default) or matching the page background</div>
+            </div>
+            <div class="setting-control">
+              <select class="setting-select" id="s-sidebarStyle" onchange="applySidebarStyle(this.value)">
+                <option value="dark">Dark (default)</option>
+                <option value="warm">Warm Tonal</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── Display ────────────────────────────────── -->
+        <div class="settings-section" id="display">
+          <div class="settings-section-header">
+            <h3>📐 Display</h3>
+            <p>Layout density and dashboard preferences</p>
+          </div>
+
+          <!-- Density -->
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-label">Layout Density</div>
+              <div class="setting-desc">Controls padding and spacing throughout the interface</div>
+            </div>
+            <div class="setting-control">
+              <select class="setting-select" id="s-density">
+                <option value="compact">Compact</option>
+                <option value="comfortable" selected>Comfortable (default)</option>
+                <option value="spacious">Spacious</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Default landing page -->
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-label">Default Landing Page</div>
+              <div class="setting-desc">Which page opens when you first visit MedicaidIQ</div>
+            </div>
+            <div class="setting-control">
+              <select class="setting-select" id="s-defaultPage">
+                <option value="/">Overview (default)</option>
+                <option value="/enrollment">Enrollment Trends</option>
+                <option value="/fraud">Fraud Detection</option>
+                <option value="/drugs">Drug Pricing</option>
+                <option value="/insights">AI Insights</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Show chart gridlines -->
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-label">Show Chart Gridlines</div>
+              <div class="setting-desc">Display horizontal guide lines on data visualizations</div>
+            </div>
+            <div class="setting-control setting-toggle">
+              <label class="toggle">
+                <input type="checkbox" id="s-gridlines" checked>
+                <span class="toggle-track"></span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Smooth animations -->
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-label">Smooth Animations</div>
+              <div class="setting-desc">Enable chart and UI transition animations</div>
+            </div>
+            <div class="setting-control setting-toggle">
+              <label class="toggle">
+                <input type="checkbox" id="s-animations" checked>
+                <span class="toggle-track"></span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Show badges -->
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-label">Show Alert Badges</div>
+              <div class="setting-desc">Display red count badges on navigation items</div>
+            </div>
+            <div class="setting-control setting-toggle">
+              <label class="toggle">
+                <input type="checkbox" id="s-badges" checked>
+                <span class="toggle-track"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── Alerts ──────────────────────────────────── -->
+        <div class="settings-section" id="alerts">
+          <div class="settings-section-header">
+            <h3>🔔 Alerts &amp; Thresholds</h3>
+            <p>Control what triggers a flag and how it is surfaced</p>
+          </div>
+
+          <!-- Fraud risk threshold -->
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-label">Fraud Risk Threshold</div>
+              <div class="setting-desc">Providers above this score are flagged as high-risk</div>
+            </div>
+            <div class="setting-control" style="display:flex;align-items:center;gap:10px">
+              <input type="range" class="setting-range" id="s-fraudThreshold" min="10" max="90" value="60" oninput="document.getElementById('fraud-threshold-val').textContent = this.value + '%'">
+              <span id="fraud-threshold-val" style="font-size:0.8rem;font-weight:700;min-width:36px">60%</span>
+            </div>
+          </div>
+
+          <!-- Drug price threshold -->
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-label">Drug Price Spike Threshold</div>
+              <div class="setting-desc">Flag drugs whose price exceeds baseline by more than this amount</div>
+            </div>
+            <div class="setting-control" style="display:flex;align-items:center;gap:10px">
+              <input type="range" class="setting-range" id="s-drugThreshold" min="5" max="200" value="50" oninput="document.getElementById('drug-threshold-val').textContent = this.value + '%'">
+              <span id="drug-threshold-val" style="font-size:0.8rem;font-weight:700;min-width:36px">50%</span>
+            </div>
+          </div>
+
+          <!-- Critical alerts -->
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-label">Show Critical Alerts on Dashboard</div>
+              <div class="setting-desc">Display the alert feed prominently on the overview page</div>
+            </div>
+            <div class="setting-control setting-toggle">
+              <label class="toggle">
+                <input type="checkbox" id="s-showAlerts" checked>
+                <span class="toggle-track"></span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Auto-dismiss info alerts -->
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-label">Auto-Dismiss Info Alerts</div>
+              <div class="setting-desc">Automatically clear low-priority informational alerts after 7 days</div>
+            </div>
+            <div class="setting-control setting-toggle">
+              <label class="toggle">
+                <input type="checkbox" id="s-autoDismiss">
+                <span class="toggle-track"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── Data ───────────────────────────────────── -->
+        <div class="settings-section" id="data">
+          <div class="settings-section-header">
+            <h3>🗄️ Data &amp; Refresh</h3>
+            <p>Control how data is loaded and displayed</p>
+          </div>
+
+          <!-- Date range -->
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-label">Default Date Range</div>
+              <div class="setting-desc">Time window shown by default on trend charts</div>
+            </div>
+            <div class="setting-control">
+              <select class="setting-select" id="s-dateRange">
+                <option value="12">Last 12 months</option>
+                <option value="24" selected>Last 24 months (default)</option>
+                <option value="36">Last 36 months</option>
+                <option value="60">All time (60 months)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Forecast horizon -->
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-label">Forecast Horizon</div>
+              <div class="setting-desc">How many months ahead to project in enrollment forecasts</div>
+            </div>
+            <div class="setting-control">
+              <select class="setting-select" id="s-forecastHorizon">
+                <option value="6">6 months</option>
+                <option value="12" selected>12 months (default)</option>
+                <option value="18">18 months</option>
+                <option value="24">24 months</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Data export -->
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-label">Export Data</div>
+              <div class="setting-desc">Download the current dashboard data as JSON</div>
+            </div>
+            <div class="setting-control">
+              <button class="btn btn-ghost" onclick="exportData()">⬇ Export JSON</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── Datasets ──────────────────────────────── -->
+        <div class="settings-section" id="datasets">
+          <div class="settings-section-header">
+            <h3>📊 Datasets</h3>
+            <p>Upload CSV files to override built-in data and drive predictions</p>
+          </div>
+
+          <!-- Upload form (always open on settings page) -->
+          <div class="setting-row setting-row--block">
+            <div class="setting-info">
+              <div class="setting-label">Upload Dataset</div>
+              <div class="setting-desc">
+                CSV must include the required columns for its type.<br>
+                <span class="ds-hint">Enrollment: <code>Date</code>, <code>Total Medicaid and CHIP Enrollment</code></span><br>
+                <span class="ds-hint">Drug Utilization: <code>Product Name</code>, <code>Year_Tag</code>, <code>Total Amount Reimbursed</code></span>
+              </div>
+            </div>
+            <div class="setting-control setting-control--full">
+              <form id="dm-form-inner" class="ds-upload-form" novalidate>
+                <div class="ds-upload-row">
+                  <label class="dm-file-drop" for="dm-file">
+                    <span class="dm-file-icon">↑</span>
+                    <span id="dm-file-label">Choose CSV file…</span>
+                  </label>
+                  <input type="file" id="dm-file" accept=".csv" hidden />
+                  <select class="dm-select" id="dm-type" required>
+                    <option value="">Type…</option>
+                    <option value="enrollment">Enrollment Data</option>
+                    <option value="eligibility_processing">Eligibility Processing</option>
+                    <option value="drug_utilization">Drug Utilization</option>
+                    <option value="provider_spending">Provider Spending</option>
+                    <option value="weekly_drug_pricing">Weekly Drug Pricing</option>
+                  </select>
+                  <input class="dm-input ds-name-input" type="text" id="dm-name" placeholder="Name (optional)" maxlength="80" />
+                  <button class="btn btn-primary" id="dm-submit" type="submit">Analyze &amp; Apply</button>
+                </div>
+              </form>
+              <p class="dm-status" id="dm-status" hidden></p>
+            </div>
+          </div>
+
+          <!-- Uploaded datasets list -->
+          <div class="setting-row setting-row--block">
+            <div class="setting-info">
+              <div class="setting-label">Uploaded Datasets</div>
+              <div class="setting-desc">Active datasets override built-in data for their respective prediction widgets</div>
+            </div>
+            <div class="setting-control setting-control--full">
+              <div class="dm-list" id="dm-list">
+                <p class="dm-empty">Loading…</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Danger: clear all datasets -->
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-label">Clear All Datasets</div>
+              <div class="setting-desc">Remove all uploaded datasets and revert to built-in data</div>
+            </div>
+            <div class="setting-control">
+              <button class="btn btn-danger" id="ds-clear-all-btn">🗑 Remove All</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── Privacy ────────────────────────────────── -->
+        <div class="settings-section" id="privacy">
+          <div class="settings-section-header">
+            <h3>🔒 Privacy &amp; Security</h3>
+            <p>How your session data is stored and used</p>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-label">Save Preferences Locally</div>
+              <div class="setting-desc">Store your settings in this browser using localStorage</div>
+            </div>
+            <div class="setting-control setting-toggle">
+              <label class="toggle">
+                <input type="checkbox" id="s-saveLocally" checked>
+                <span class="toggle-track"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-label">Session Timeout</div>
+              <div class="setting-desc">Automatically lock the dashboard after inactivity</div>
+            </div>
+            <div class="setting-control">
+              <select class="setting-select" id="s-timeout">
+                <option value="never" selected>Never</option>
+                <option value="30">30 minutes</option>
+                <option value="60">1 hour</option>
+                <option value="240">4 hours</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-label">Redact Provider Names</div>
+              <div class="setting-desc">Replace provider names with IDs in all tables (for screenshots / sharing)</div>
+            </div>
+            <div class="setting-control setting-toggle">
+              <label class="toggle">
+                <input type="checkbox" id="s-redact">
+                <span class="toggle-track"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── About ──────────────────────────────────── -->
+        <div class="settings-section" id="about">
+          <div class="settings-section-header">
+            <h3>ℹ️ About MedicaidIQ</h3>
+            <p>System information and data sources</p>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info"><div class="setting-label">Version</div></div>
+            <div class="setting-control"><span style="font-size:0.82rem;font-weight:700;color:var(--text-3)">MedicaidIQ v1.0.0</span></div>
+          </div>
+          <div class="setting-row">
+            <div class="setting-info"><div class="setting-label">Hackathon Build</div></div>
+            <div class="setting-control"><span style="font-size:0.82rem;color:var(--text-3)">April 2026</span></div>
+          </div>
+          <div class="setting-row">
+            <div class="setting-info"><div class="setting-label">Primary Data Source</div></div>
+            <div class="setting-control"><span style="font-size:0.82rem;color:var(--text-3)">CMS Medicaid Enrollment & Claims</span></div>
+          </div>
+          <div class="setting-row">
+            <div class="setting-info"><div class="setting-label">Anomaly Engine</div></div>
+            <div class="setting-control"><span style="font-size:0.82rem;color:var(--text-3)">Z-score + Composite Risk Model</span></div>
+          </div>
+          <div class="setting-row">
+            <div class="setting-info"><div class="setting-label">Forecasting Method</div></div>
+            <div class="setting-control"><span style="font-size:0.82rem;color:var(--text-3)">Linear regression + seasonal band</span></div>
+          </div>
+          <div class="setting-row">
+            <div class="setting-info"><div class="setting-label">Stack</div></div>
+            <div class="setting-control"><span style="font-size:0.82rem;color:var(--text-3)">Node.js · Express · Chart.js</span></div>
+          </div>
+        </div>
+
+        <!-- ── Danger Zone ─────────────────────────────── -->
+        <div class="danger-zone">
+          <h4>⚠️ Danger Zone</h4>
+          <p>These actions cannot be undone. Use with caution.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn btn-danger" onclick="clearLocalStorage()">🗑 Clear All Saved Settings</button>
+            <button class="btn btn-danger" onclick="clearInsightHistory()">🗑 Clear Insight History</button>
+          </div>
+        </div>
+
+      </div><!-- /settings-content -->
+    </div><!-- /settings-layout -->
+  </main>
+</div>
+
+<script src="nav.js"></script>
+<script src="datasets.js"></script>
+<script>
+  // Clear all datasets button
+  document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('ds-clear-all-btn')?.addEventListener('click', async () => {
+      const datasets = await fetch('/api/datasets').then(r => r.json()).catch(() => []);
+      if (!datasets.length) return window.MIQ?.showToast('No datasets to remove');
+      if (!confirm(`Remove all ${datasets.length} dataset(s)? This cannot be undone.`)) return;
+      await Promise.all(datasets.map(d => fetch(`/api/datasets/${d.id}`, { method: 'DELETE' })));
+      await DM.load();
+      DM.renderPanel();
+      window.MIQ?.showToast('All datasets removed');
+    });
+  });
+</script>
+<script>
+  // ── Load saved settings into UI ────────────────────────
+  (function loadSettings() {
+    const s = window.MIQ.getSettings();
+    const set = (id, val) => { const el = document.getElementById(id); if (el && val != null) { if (el.type === 'checkbox') el.checked = val; else el.value = val; } };
+
+    set('s-theme',          s.theme || 'light');
+    set('s-fontSize',       s.fontSize || 'medium');
+    set('s-density',        s.density || 'comfortable');
+    set('s-defaultPage',    s.defaultPage || '/');
+    set('s-gridlines',      s.gridlines !== false);
+    set('s-animations',     s.animations !== false);
+    set('s-badges',         s.badges !== false);
+    set('s-fraudThreshold', s.fraudThreshold || 60);
+    set('s-drugThreshold',  s.drugThreshold || 50);
+    set('s-showAlerts',     s.showAlerts !== false);
+    set('s-autoDismiss',    s.autoDismiss || false);
+    set('s-dateRange',      s.dateRange || 24);
+    set('s-forecastHorizon',s.forecastHorizon || 12);
+    set('s-saveLocally',    s.saveLocally !== false);
+    set('s-timeout',        s.timeout || 'never');
+    set('s-redact',         s.redact || false);
+
+    if (s.fraudThreshold) document.getElementById('fraud-threshold-val').textContent = s.fraudThreshold + '%';
+    if (s.drugThreshold)  document.getElementById('drug-threshold-val').textContent  = s.drugThreshold + '%';
+
+    // Accent swatch
+    document.querySelectorAll('.color-swatch').forEach(sw => {
+      sw.classList.toggle('active', sw.dataset.accent === (s.accent || 'forest'));
+    });
+  })();
+
+  // ── Actions ────────────────────────────────────────────
+  function applyThemeSetting(val) {
+    window.MIQ.applyTheme(val);
+    window.MIQ.saveSettings({ theme: val });
+    document.querySelectorAll('.dark-toggle-input').forEach(el => { el.checked = window.MIQ.isDark(); });
+    window.MIQ.showToast('Theme updated');
+  }
+
+  function applyFontSizeSetting(val) {
+    window.MIQ.applyFontSize(val);
+    window.MIQ.saveSettings({ fontSize: val });
+    window.MIQ.showToast('Font size updated');
+  }
+
+  function applySidebarStyle(val) {
+    window.MIQ.saveSettings({ sidebarStyle: val });
+    window.MIQ.showToast('Sidebar style saved — refreshing…');
+    setTimeout(() => location.reload(), 800);
+  }
+
+  function setAccent(accent) {
+    window.MIQ.applyAccent(accent);
+    window.MIQ.saveSettings({ accent });
+    document.querySelectorAll('.color-swatch').forEach(sw => sw.classList.toggle('active', sw.dataset.accent === accent));
+    window.MIQ.showToast('Accent color updated');
+  }
+
+  function saveAll() {
+    const get = id => { const el = document.getElementById(id); return el ? (el.type === 'checkbox' ? el.checked : el.value) : null; };
+    window.MIQ.saveSettings({
+      density:        get('s-density'),
+      defaultPage:    get('s-defaultPage'),
+      gridlines:      get('s-gridlines'),
+      animations:     get('s-animations'),
+      badges:         get('s-badges'),
+      fraudThreshold: parseInt(get('s-fraudThreshold')),
+      drugThreshold:  parseInt(get('s-drugThreshold')),
+      showAlerts:     get('s-showAlerts'),
+      autoDismiss:    get('s-autoDismiss'),
+      dateRange:      parseInt(get('s-dateRange')),
+      forecastHorizon:parseInt(get('s-forecastHorizon')),
+      saveLocally:    get('s-saveLocally'),
+      timeout:        get('s-timeout'),
+      redact:         get('s-redact'),
+    });
+    window.MIQ.showToast('✓ Settings saved');
+  }
+
+  function resetAllSettings() {
+    if (!confirm('Reset all settings to defaults?')) return;
+    localStorage.removeItem('miq-settings');
+    window.MIQ.showToast('Settings reset — reloading…');
+    setTimeout(() => location.reload(), 900);
+  }
+
+  function clearLocalStorage() {
+    if (!confirm('Clear all saved settings from this browser?')) return;
+    localStorage.removeItem('miq-settings');
+    window.MIQ.showToast('Cleared. Reloading…');
+    setTimeout(() => location.reload(), 900);
+  }
+
+  function clearInsightHistory() {
+    localStorage.removeItem('miq-insight-history');
+    window.MIQ.showToast('Insight history cleared');
+  }
+
+  async function exportData() {
+    const [dash, enroll, fraud, drugs] = await Promise.all([
+      fetch('/api/dashboard').then(r => r.json()),
+      fetch('/api/enrollment').then(r => r.json()),
+      fetch('/api/fraud').then(r => r.json()),
+      fetch('/api/drugs').then(r => r.json()),
+    ]);
+    const blob = new Blob([JSON.stringify({ dashboard: dash, enrollment: enroll, fraud, drugs }, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `medicaidiq-export-${new Date().toISOString().slice(0,10)}.json`;
+    a.click();
+    window.MIQ.showToast('Data exported');
+  }
+
+  // Smooth scroll to section
+  function scrollTo(id) {
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    document.querySelectorAll('.settings-nav-item').forEach(el => el.classList.remove('active'));
+    event.currentTarget.classList.add('active');
+    event.preventDefault();
+  }
+</script>
+</body>
+</html>

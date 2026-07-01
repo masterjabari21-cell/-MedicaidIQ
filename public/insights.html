@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedicaidIQ — AI Policy Insights</title>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="sidebar-brand">
+    <a href="/" class="brand-logo">
+      <div class="brand-icon">⬡</div>
+      <div>
+        <div class="brand-name">MedicaidIQ</div>
+        <div class="brand-sub">Intelligence System</div>
+      </div>
+    </a>
+  </div>
+  <nav class="sidebar-nav" id="sidebar-nav-inject"></nav>
+  <div class="sidebar-bottom" id="sidebar-bottom-inject"></div>
+</aside>
+
+<div class="main-wrap">
+  <header class="top-header">
+    <div class="header-title">
+      <h1>AI Policy Insights</h1>
+      <p>Evidence-based recommendations powered by Claude claude-opus-4-6</p>
+    </div>
+    <div class="header-actions">
+      <div class="header-chip">🧠 AI Active</div>
+    </div>
+  </header>
+
+  <main class="page-content">
+
+    <!-- Insight panel -->
+    <div class="insights-panel mb-24">
+      <div class="insights-header">
+        <h2>Policy Intelligence Brief</h2>
+        <p>Select a topic below to generate a real-time AI analysis with actionable recommendations</p>
+        <div class="insights-topics">
+          <button class="topic-btn active" data-topic="general"  onclick="selectTopic(this)">📊 Program Overview</button>
+          <button class="topic-btn"        data-topic="enrollment" onclick="selectTopic(this)">📈 Enrollment &amp; Unwinding</button>
+          <button class="topic-btn"        data-topic="fraud"    onclick="selectTopic(this)">🔍 Fraud &amp; Integrity</button>
+          <button class="topic-btn"        data-topic="drugs"    onclick="selectTopic(this)">💊 Drug Pricing</button>
+        </div>
+      </div>
+      <div class="insights-output" id="insights-output">
+        <div class="insights-placeholder">
+          <div class="icon">🧠</div>
+          <p>Select a topic above and click <strong>Generate Brief</strong> to begin</p>
+        </div>
+      </div>
+      <div style="padding:0 32px 24px;border-top:1px solid var(--border-soft);padding-top:16px">
+        <button class="btn btn-primary" onclick="generateInsight()" id="generate-btn">
+          ✦ Generate Policy Brief
+        </button>
+        <span style="font-size:0.75rem;color:var(--text-3);margin-left:12px" id="gen-status"></span>
+      </div>
+    </div>
+
+    <!-- Context data -->
+    <div class="grid-2" style="align-items:start">
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Data Sources</div>
+            <div class="card-sub">Feeding the AI analysis</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="alerts-list">
+            <div class="alert-item info">
+              <div class="alert-dot"></div>
+              <div><strong>CMS Medicaid Enrollment Data</strong><br>75.8M enrollees · Dec 2024 · 60-month trend</div>
+            </div>
+            <div class="alert-item info">
+              <div class="alert-dot"></div>
+              <div><strong>Provider Claims Database</strong><br>48,291 active providers · 127 flagged</div>
+            </div>
+            <div class="alert-item info">
+              <div class="alert-dot"></div>
+              <div><strong>National Drug Pricing Index</strong><br>8 drugs monitored · 3 anomaly flags</div>
+            </div>
+            <div class="alert-item positive">
+              <div class="alert-dot"></div>
+              <div><strong>IRA Drug Pricing Caps</strong><br>Insulin savings ~$41M projected annually</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Prior Insights Generated</div>
+            <div class="card-sub">Session history</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div id="history-list">
+            <div class="insights-placeholder" style="height:120px">
+              <div class="icon" style="font-size:1.5rem">📋</div>
+              <p>No insights generated yet</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+</div>
+
+<script src="nav.js"></script>
+<script src="app.js"></script>
+<script>
+  let selectedTopic = 'general';
+  const history = [];
+
+  function selectTopic(btn) {
+    document.querySelectorAll('.topic-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    selectedTopic = btn.dataset.topic;
+  }
+
+  async function generateInsight() {
+    const btn = document.getElementById('generate-btn');
+    const status = document.getElementById('gen-status');
+    const output = document.getElementById('insights-output');
+
+    btn.disabled = true;
+    btn.textContent = '⟳ Generating…';
+    status.textContent = 'Streaming response from Claude claude-opus-4-6…';
+
+    output.innerHTML = '<div class="ai-output typing-cursor" id="ai-text"></div>';
+    const aiText = document.getElementById('ai-text');
+    let fullText = '';
+
+    try {
+      const res = await fetch('/api/insights', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ topic: selectedTopic }),
+      });
+
+      const reader = res.body.getReader();
+      const decoder = new TextDecoder();
+
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        const chunk = decoder.decode(value);
+        const lines = chunk.split('\n');
+        for (const line of lines) {
+          if (!line.startsWith('data: ')) continue;
+          const payload = line.slice(6);
+          if (payload === '[DONE]') break;
+          try {
+            const { text, error } = JSON.parse(payload);
+            if (error) { aiText.innerHTML += `<span style="color:var(--red)">[Error: ${error}]</span>`; break; }
+            fullText += text;
+            aiText.innerHTML = renderMarkdown(fullText);
+          } catch {}
+        }
+      }
+
+      aiText.classList.remove('typing-cursor');
+
+      // Save to history
+      const label = { general: 'Program Overview', enrollment: 'Enrollment & Unwinding', fraud: 'Fraud & Integrity', drugs: 'Drug Pricing' }[selectedTopic];
+      history.unshift({ topic: label, text: fullText, time: new Date().toLocaleTimeString() });
+      renderHistory();
+      status.textContent = `Generated at ${new Date().toLocaleTimeString()}`;
+
+    } catch (err) {
+      output.innerHTML = `<div class="alert-item critical"><div class="alert-dot"></div>Error: ${err.message}</div>`;
+      status.textContent = '';
+    }
+
+    btn.disabled = false;
+    btn.textContent = '✦ Generate Policy Brief';
+  }
+
+  function renderHistory() {
+    const el = document.getElementById('history-list');
+    if (!history.length) return;
+    el.innerHTML = history.slice(0, 4).map(h => `
+      <div style="padding:8px 0;border-bottom:1px solid var(--border-soft)">
+        <div style="font-size:0.8rem;font-weight:600">${h.topic}</div>
+        <div style="font-size:0.72rem;color:var(--text-3)">${h.time}</div>
+      </div>
+    `).join('');
+  }
+
+  // Very light markdown renderer (bold + paragraphs)
+  function renderMarkdown(text) {
+    return text
+      .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+      .replace(/\n\n/g, '</p><p>')
+      .replace(/\n/g, '<br>')
+      .replace(/^/, '<p>')
+      .replace(/$/, '</p>');
+  }
+</script>
+</body>
+</html>

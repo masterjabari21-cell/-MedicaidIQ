@@ -1,0 +1,19 @@
+{
+  "name": "medicaid-iq",
+  "version": "1.0.0",
+  "description": "AI-powered Medicaid Intelligence System",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "multer": "^2.1.1",
+    "dotenv": "^16.3.1",
+    "@anthropic-ai/sdk": "^0.17.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
+  }
+}

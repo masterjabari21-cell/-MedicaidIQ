@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedicaidIQ — Overview</title>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ── Sidebar ───────────────────────────────────────── -->
+<aside class="sidebar">
+  <div class="sidebar-brand">
+    <a href="/" class="brand-logo">
+      <div class="brand-icon">⬡</div>
+      <div>
+        <div class="brand-name">MedicaidIQ</div>
+        <div class="brand-sub">Intelligence System</div>
+      </div>
+    </a>
+  </div>
+  <nav class="sidebar-nav" id="sidebar-nav-inject"></nav>
+  <div class="sidebar-bottom" id="sidebar-bottom-inject"></div>
+</aside>
+
+<!-- ── Main ──────────────────────────────────────────── -->
+<div class="main-wrap palmetto-theme">
+  <header class="top-header">
+    <div class="header-title">
+      <h1>Program Overview</h1>
+      <p>National Medicaid &amp; CHIP Intelligence Dashboard</p>
+    </div>
+    <div class="header-actions">
+      <div class="header-chip">
+        <span class="live-dot"></span> Live
+      </div>
+      <button class="btn btn-ghost" onclick="location.reload()">↻ Refresh</button>
+    </div>
+  </header>
+
+  <main class="page-content">
+
+    <!-- Palmetto SC Themed Hero -->
+    <section class="hero palmetto-hero">
+      <!-- SC Palmetto Flag as full-bleed background -->
+      <div class="palmetto-flag-bg" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <!-- Wide fan-palm frond: 32px at shoulders, tapers to tip -->
+            <path id="pf-frond"
+              d="M0,0 C-9,-20 -16,-52 -16,-88 Q-15,-112 -9,-130 Q0,-142 9,-130 Q15,-112 16,-88 C16,-52 9,-20 0,0Z"
+              fill="white"/>
+            <!-- Center rib line for each frond -->
+            <line id="pf-rib" x1="0" y1="0" x2="0" y2="-136"
+              fill="none" stroke="#003087" stroke-opacity="0.22" stroke-width="1.5"/>
+            <!-- Left-side text-readability fade -->
+            <linearGradient id="pf-fade" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%"   stop-color="#001a4a" stop-opacity="0.78"/>
+              <stop offset="46%"  stop-color="#001a4a" stop-opacity="0.32"/>
+              <stop offset="100%" stop-color="#001a4a" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+
+          <!-- SC blue field -->
+          <rect width="1200" height="480" fill="#003087"/>
+          <!-- Text-readability gradient overlay -->
+          <rect width="1200" height="480" fill="url(#pf-fade)"/>
+
+          <!-- ── Palmetto trunk ───────────────────────────────── -->
+          <!-- Tapered trunk: 58px wide at base, 32px at crown -->
+          <path d="M831,476 L844,242 L876,242 L889,476 Z" fill="white"/>
+          <!-- Wide ground base -->
+          <ellipse cx="860" cy="473" rx="52" ry="15" fill="white"/>
+          <!-- Boot-scar texture: curved horizontal marks mimicking old leaf bases -->
+          <path d="
+            M832,262 Q860,260 888,262
+            M833,282 Q860,280 887,282
+            M834,302 Q860,300 886,302
+            M835,322 Q860,320 885,322
+            M836,342 Q860,340 884,342
+            M837,362 Q860,360 883,362
+            M838,382 Q860,380 882,382
+            M839,402 Q860,400 881,402
+            M840,422 Q860,420 880,422
+            M841,442 Q860,440 879,442
+            M843,458 Q860,456 877,458"
+            fill="none" stroke="#003087" stroke-width="2.5" stroke-opacity="0.28"/>
+
+          <!-- ── Palmetto crown ────────────────────────────────── -->
+          <!-- Crown shaft — dense base where fronds emerge -->
+          <g transform="translate(860,242)">
+            <ellipse cx="0" cy="0" rx="18" ry="24" fill="white"/>
+
+            <!-- 25 fronds: -108° to +108° in 9° steps, outer fronds scale shorter -->
+            <!-- Left side -->
+            <use href="#pf-frond" transform="rotate(-108) scale(1,0.64)"/>
+            <use href="#pf-rib"   transform="rotate(-108) scale(1,0.64)"/>
+            <use href="#pf-frond" transform="rotate(-99)  scale(1,0.68)"/>
+            <use href="#pf-rib"   transform="rotate(-99)  scale(1,0.68)"/>
+            <use href="#pf-frond" transform="rotate(-90)  scale(1,0.72)"/>
+            <use href="#pf-rib"   transform="rotate(-90)  scale(1,0.72)"/>
+            <use href="#pf-frond" transform="rotate(-81)  scale(1,0.76)"/>
+            <use href="#pf-rib"   transform="rotate(-81)  scale(1,0.76)"/>
+            <use href="#pf-frond" transform="rotate(-72)  scale(1,0.80)"/>
+            <use href="#pf-rib"   transform="rotate(-72)  scale(1,0.80)"/>
+            <use href="#pf-frond" transform="rotate(-63)  scale(1,0.84)"/>
+            <use href="#pf-rib"   transform="rotate(-63)  scale(1,0.84)"/>
+            <use href="#pf-frond" transform="rotate(-54)  scale(1,0.88)"/>
+            <use href="#pf-rib"   transform="rotate(-54)  scale(1,0.88)"/>
+            <use href="#pf-frond" transform="rotate(-45)  scale(1,0.92)"/>
+            <use href="#pf-rib"   transform="rotate(-45)  scale(1,0.92)"/>
+            <use href="#pf-frond" transform="rotate(-36)  scale(1,0.95)"/>
+            <use href="#pf-rib"   transform="rotate(-36)  scale(1,0.95)"/>
+            <use href="#pf-frond" transform="rotate(-27)  scale(1,0.97)"/>
+            <use href="#pf-rib"   transform="rotate(-27)  scale(1,0.97)"/>
+            <use href="#pf-frond" transform="rotate(-18)"/>
+            <use href="#pf-rib"   transform="rotate(-18)"/>
+            <use href="#pf-frond" transform="rotate(-9)"/>
+            <use href="#pf-rib"   transform="rotate(-9)"/>
+            <!-- Center frond -->
+            <use href="#pf-frond" transform="rotate(0)"/>
+            <use href="#pf-rib"   transform="rotate(0)"/>
+            <!-- Right side -->
+            <use href="#pf-frond" transform="rotate(9)"/>
+            <use href="#pf-rib"   transform="rotate(9)"/>
+            <use href="#pf-frond" transform="rotate(18)"/>
+            <use href="#pf-rib"   transform="rotate(18)"/>
+            <use href="#pf-frond" transform="rotate(27)  scale(1,0.97)"/>
+            <use href="#pf-rib"   transform="rotate(27)  scale(1,0.97)"/>
+            <use href="#pf-frond" transform="rotate(36)  scale(1,0.95)"/>
+            <use href="#pf-rib"   transform="rotate(36)  scale(1,0.95)"/>
+            <use href="#pf-frond" transform="rotate(45)  scale(1,0.92)"/>
+            <use href="#pf-rib"   transform="rotate(45)  scale(1,0.92)"/>
+            <use href="#pf-frond" transform="rotate(54)  scale(1,0.88)"/>
+            <use href="#pf-rib"   transform="rotate(54)  scale(1,0.88)"/>
+            <use href="#pf-frond" transform="rotate(63)  scale(1,0.84)"/>
+            <use href="#pf-rib"   transform="rotate(63)  scale(1,0.84)"/>
+            <use href="#pf-frond" transform="rotate(72)  scale(1,0.80)"/>
+            <use href="#pf-rib"   transform="rotate(72)  scale(1,0.80)"/>
+            <use href="#pf-frond" transform="rotate(81)  scale(1,0.76)"/>
+            <use href="#pf-rib"   transform="rotate(81)  scale(1,0.76)"/>
+            <use href="#pf-frond" transform="rotate(90)  scale(1,0.72)"/>
+            <use href="#pf-rib"   transform="rotate(90)  scale(1,0.72)"/>
+            <use href="#pf-frond" transform="rotate(99)  scale(1,0.68)"/>
+            <use href="#pf-rib"   transform="rotate(99)  scale(1,0.68)"/>
+            <use href="#pf-frond" transform="rotate(108) scale(1,0.64)"/>
+            <use href="#pf-rib"   transform="rotate(108) scale(1,0.64)"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Content overlay -->
+      <div class="hero-inner">
+        <div class="hero-content">
+          <div class="hero-badge">South Carolina Hackathon 2025 &mdash; Palmetto State</div>
+          <h2>MedicaidIQ</h2>
+          <p class="hero-subtitle">Palmetto State Medicaid Intelligence Platform</p>
+          <p class="hero-desc">
+            AI-powered analytics for South Carolina's Medicaid program — surfacing enrollment trends,
+            detecting fraud risk, and flagging drug pricing anomalies to help policymakers protect the
+            health of every resident in the Palmetto State.
+          </p>
+          <div class="hero-features">
+            <span class="hero-chip">Enrollment Forecasting</span>
+            <span class="hero-chip">Fraud Detection</span>
+            <span class="hero-chip">Drug Pricing Anomalies</span>
+            <span class="hero-chip">AI Policy Insights</span>
+          </div>
+          <div class="state-stats" id="sc-stats">
+            <div class="stat"><strong id="sc-population">—</strong><span>Population (2020)</span></div>
+            <div class="stat"><strong id="sc-capital">—</strong><span>Capital</span></div>
+            <div class="stat"><strong id="sc-area">—</strong><span>Area (sq mi)</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KPIs -->
+    <div class="kpi-grid" id="kpi-grid">
+      <div class="kpi-card green skeleton" style="height:110px"></div>
+      <div class="kpi-card amber skeleton" style="height:110px"></div>
+      <div class="kpi-card red skeleton" style="height:110px"></div>
+      <div class="kpi-card purple skeleton" style="height:110px"></div>
+    </div>
+
+    <!-- Dataset Manager -->
+    <div class="card mb-24" id="dm-card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Dataset Manager</div>
+          <div class="card-sub">Upload CSVs to override built-in data and re-run predictions</div>
+        </div>
+        <button class="btn btn-ghost btn-sm" id="dm-toggle-btn">+ Add Dataset</button>
+      </div>
+      <div class="card-body">
+
+        <!-- Upload form (hidden by default) -->
+        <div class="dm-upload-form" id="dm-upload-form">
+          <form class="dm-form-inner" id="dm-form-inner" novalidate>
+            <div class="dm-form-row">
+              <div class="dm-field dm-field--file">
+                <label class="dm-file-drop" for="dm-file">
+                  <span class="dm-file-icon">↑</span>
+                  <span id="dm-file-label">Choose CSV file…</span>
+                </label>
+                <input type="file" id="dm-file" accept=".csv" hidden />
+              </div>
+              <div class="dm-field">
+                <label class="dm-label" for="dm-type">Dataset Type</label>
+                <select class="dm-select" id="dm-type" required>
+                  <option value="">Select type…</option>
+                  <option value="enrollment">Enrollment Data</option>
+                  <option value="eligibility_processing">Eligibility Processing</option>
+                  <option value="drug_utilization">Drug Utilization</option>
+                  <option value="provider_spending">Provider Spending</option>
+                  <option value="weekly_drug_pricing">Weekly Drug Pricing</option>
+                </select>
+              </div>
+              <div class="dm-field">
+                <label class="dm-label" for="dm-name">Name <span class="dm-optional">(optional)</span></label>
+                <input class="dm-input" type="text" id="dm-name" placeholder="e.g. SC Enrollment Q1 2025" maxlength="80" />
+              </div>
+              <div class="dm-field dm-field--action">
+                <button class="btn btn-primary" id="dm-submit" type="submit">Analyze &amp; Apply</button>
+              </div>
+            </div>
+            <div class="dm-schema-hint" id="dm-schema-hint">
+              <strong>Enrollment:</strong> <code>Date</code>, <code>Total Medicaid and CHIP Enrollment</code> &nbsp;·&nbsp;
+              <strong>Eligibility:</strong> <code>Date</code>, <code>New Applications Submitted to Medicaid and CHIP Agencies</code> &nbsp;·&nbsp;
+              <strong>Drug Util:</strong> <code>Product Name</code>, <code>Year_Tag</code>, <code>Total Amount Reimbursed</code> &nbsp;·&nbsp;
+              <strong>Provider:</strong> <code>Provider Name</code>, <code>Total Amount Reimbursed</code> &nbsp;·&nbsp;
+              <strong>Drug Pricing:</strong> <code>Product Name</code>, <code>Date</code>, <code>Price</code>
+            </div>
+          </form>
+        </div>
+
+        <!-- Status message -->
+        <p class="dm-status" id="dm-status" hidden></p>
+
+        <!-- Dataset list -->
+        <div class="dm-list" id="dm-list">
+          <p class="dm-empty">Loading…</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- South Carolina Enrollment Forecast -->
+    <div class="card mb-24" id="sc-forecast-card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">South Carolina — Enrollment Forecast</div>
+          <div class="card-sub">
+            3-month projection and anomaly flags
+            <span class="ds-source-badge" id="sc-forecast-dataset-badge" hidden></span>
+          </div>
+        </div>
+        <a href="/enrollment" class="btn btn-ghost btn-sm">View Enrollment →</a>
+      </div>
+      <div class="card-body">
+        <div class="sc-forecast-layout">
+          <div class="sc-forecast-chart-wrap">
+            <div class="chart-wrap" style="height:220px">
+              <canvas id="sc-forecast-chart"></canvas>
+            </div>
+          </div>
+          <div class="sc-forecast-stats">
+            <div class="sc-stat-row"><span class="sc-stat-label">Latest</span><span id="sc-latest" class="sc-stat-value">—</span></div>
+            <div class="sc-stat-row"><span class="sc-stat-label">Baseline MoM</span><span id="sc-baseline" class="sc-stat-value">—</span></div>
+            <div class="sc-stat-section-label">3-Month Forecast</div>
+            <ol id="sc-forecast-list" class="sc-forecast-list"></ol>
+            <div class="sc-stat-section-label">Anomalies</div>
+            <ul id="sc-anoms" class="sc-anoms-list"></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main grid -->
+    <div class="grid-2-1 mb-24">
+
+      <!-- Enrollment mini-chart -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Enrollment Trend</div>
+            <div class="card-sub">National Medicaid/CHIP enrollment (millions)</div>
+          </div>
+          <a href="/enrollment" class="btn btn-ghost btn-sm">View Full →</a>
+        </div>
+        <div class="card-body">
+          <div class="chart-wrap" style="height:200px">
+            <canvas id="enrollment-mini"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Alerts -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Active Alerts</div>
+            <div class="card-sub">Requires attention</div>
+          </div>
+          <span class="pill pill-critical" id="alert-count">—</span>
+        </div>
+        <div class="card-body">
+          <div class="alerts-list" id="alerts-list">
+            <div class="skeleton" style="height:44px;border-radius:8px"></div>
+            <div class="skeleton mt-8" style="height:44px;border-radius:8px"></div>
+            <div class="skeleton mt-8" style="height:44px;border-radius:8px"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Bottom grid -->
+    <div class="grid-2 mb-24">
+
+      <!-- Fraud exposure -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Top Fraud Risk Providers</div>
+            <div class="card-sub">Highest composite risk scores</div>
+          </div>
+          <a href="/fraud" class="btn btn-ghost btn-sm">View All →</a>
+        </div>
+        <div class="card-body card-body--flush">
+          <div class="table-wrap">
+            <table id="fraud-mini-table">
+              <thead><tr>
+                <th>Provider</th><th>Specialty</th><th>Risk Score</th><th>Flag</th>
+              </tr></thead>
+              <tbody>
+                <tr><td colspan="4" class="tbl-empty">Loading…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Drug anomalies -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Drug Price Anomalies</div>
+            <div class="card-sub">Significant deviations from baseline</div>
+          </div>
+          <a href="/drugs" class="btn btn-ghost btn-sm">View All →</a>
+        </div>
+        <div class="card-body card-body--flush">
+          <div class="table-wrap">
+            <table id="drug-mini-table">
+              <thead><tr>
+                <th>Drug</th><th>Category</th><th>Price</th><th>vs Baseline</th>
+              </tr></thead>
+              <tbody>
+                <tr><td colspan="4" class="tbl-empty">Loading…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Top Drug Spending Drivers (SC) -->
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Top Drug Spending Drivers (SC)</div>
+          <div class="card-sub">
+            Largest contributors to 2024→2025 spending growth · anomalous = statistically unusual
+            <span class="ds-source-badge" id="sc-drivers-dataset-badge" hidden></span>
+          </div>
+        </div>
+        <div class="driver-controls">
+          <label class="driver-n-label">Show top</label>
+          <select id="sc-drivers-n" class="driver-n-select" onchange="loadSCDrugDrivers()">
+            <option value="5">5</option>
+            <option value="10" selected>10</option>
+            <option value="15">15</option>
+            <option value="20">20</option>
+          </select>
+          <a href="/drugs" class="btn btn-ghost btn-sm">Drugs →</a>
+        </div>
+      </div>
+      <div id="sc-drivers-summary" class="driver-summary"></div>
+      <div class="card-body card-body--tight">
+        <ol id="sc-drivers-list" class="driver-list"></ol>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script src="nav.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script src="data/south_carolina.js"></script>
+<script src="datasets.js"></script>
+<script>
+  if (window.SC_DATA) {
+    document.addEventListener('DOMContentLoaded', () => {
+      const fmt = n => (typeof n === 'number' ? n.toLocaleString() : n);
+      const pop = document.getElementById('sc-population');
+      const cap = document.getElementById('sc-capital');
+      const area = document.getElementById('sc-area');
+      if (pop) pop.textContent = fmt(window.SC_DATA.population_2020_census || window.SC_DATA.population || '—');
+      if (cap) cap.textContent = window.SC_DATA.capital || '—';
+      if (area) area.textContent = fmt(window.SC_DATA.area_sq_mi || '—');
+    });
+  }
+</script>
+<script src="app.js"></script>
+<script>
+  initDashboard();
+</script>
+</body>
+</html>

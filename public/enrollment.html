@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedicaidIQ — Enrollment Trends</title>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="sidebar-brand">
+    <a href="/" class="brand-logo">
+      <div class="brand-icon">⬡</div>
+      <div>
+        <div class="brand-name">MedicaidIQ</div>
+        <div class="brand-sub">Intelligence System</div>
+      </div>
+    </a>
+  </div>
+  <nav class="sidebar-nav" id="sidebar-nav-inject"></nav>
+  <div class="sidebar-bottom" id="sidebar-bottom-inject"></div>
+</aside>
+
+<div class="main-wrap">
+  <header class="top-header">
+    <div class="header-title">
+      <h1>Enrollment Trends</h1>
+      <p>Forecasting &amp; time-series analysis — 2020 to 2025</p>
+    </div>
+    <div class="header-actions">
+      <div class="header-chip">📈 Forecasting Active</div>
+    </div>
+  </header>
+
+  <main class="page-content">
+
+    <!-- KPIs -->
+    <div class="kpi-grid mb-24" id="enroll-kpis">
+      <div class="kpi-card skeleton" style="height:110px"></div>
+      <div class="kpi-card skeleton" style="height:110px"></div>
+      <div class="kpi-card skeleton" style="height:110px"></div>
+      <div class="kpi-card skeleton" style="height:110px"></div>
+    </div>
+
+    <!-- Main chart -->
+    <div class="card mb-24">
+      <div class="card-header">
+        <div>
+          <div class="card-title">National Enrollment + 12-Month Forecast</div>
+          <div class="card-sub">Millions enrolled · Shaded band = 90% confidence interval</div>
+        </div>
+        <div class="flex gap-8">
+          <span class="pill pill-info">◼ Historical</span>
+          <span class="pill pill-warning">◼ Forecast</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="chart-wrap" style="height:320px">
+          <canvas id="enrollment-main"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom grid -->
+    <div class="grid-2" style="align-items:start">
+
+      <!-- State breakdown -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">State Enrollment Snapshot</div>
+            <div class="card-sub">Top 10 states by enrolled population (millions)</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="state-list" id="state-list">
+            <div class="skeleton" style="height:32px;border-radius:6px;margin-bottom:6px"></div>
+            <div class="skeleton" style="height:32px;border-radius:6px;margin-bottom:6px"></div>
+            <div class="skeleton" style="height:32px;border-radius:6px"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Year over year bar -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Year-over-Year Change</div>
+            <div class="card-sub">Net enrollment change by calendar year (millions)</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="chart-wrap" style="height:240px">
+            <canvas id="yoy-chart"></canvas>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+</div>
+
+<script src="nav.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script src="app.js"></script>
+<script>initEnrollment();</script>
+</body>
+</html>

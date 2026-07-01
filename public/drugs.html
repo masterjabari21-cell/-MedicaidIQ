@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedicaidIQ — Drug Pricing</title>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="sidebar-brand">
+    <a href="/" class="brand-logo">
+      <div class="brand-icon">⬡</div>
+      <div>
+        <div class="brand-name">MedicaidIQ</div>
+        <div class="brand-sub">Intelligence System</div>
+      </div>
+    </a>
+  </div>
+  <nav class="sidebar-nav" id="sidebar-nav-inject"></nav>
+  <div class="sidebar-bottom" id="sidebar-bottom-inject"></div>
+</aside>
+
+<div class="main-wrap">
+  <header class="top-header">
+    <div class="header-title">
+      <h1>Drug Pricing Monitor</h1>
+      <p>Anomaly detection · Price trend analysis · Formulary insights</p>
+    </div>
+    <div class="header-actions">
+      <div class="header-chip" style="background:var(--amber-light);color:var(--amber-text);border-color:rgba(217,119,6,0.15)">
+        💊 2 Critical Anomalies
+      </div>
+    </div>
+  </header>
+
+  <main class="page-content">
+
+    <!-- KPIs -->
+    <div class="kpi-grid mb-24" id="drug-kpis">
+      <div class="kpi-card skeleton" style="height:110px"></div>
+      <div class="kpi-card skeleton" style="height:110px"></div>
+      <div class="kpi-card skeleton" style="height:110px"></div>
+      <div class="kpi-card skeleton" style="height:110px"></div>
+    </div>
+
+    <!-- Price comparison chart -->
+    <div class="card mb-24">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Price Index — Critical Drugs (14-Month Trend)</div>
+          <div class="card-sub">Indexed to first data point · Abnormal shifts highlighted</div>
+        </div>
+        <div class="flex gap-8">
+          <span class="pill pill-critical">Critical spikes</span>
+          <span class="pill pill-positive">IRA savings</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="chart-wrap" style="height:300px">
+          <canvas id="drug-trend-chart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Drug cards grid -->
+    <div class="card-header" style="background:none;border:none;padding:0 0 16px 0">
+      <div>
+        <div class="card-title" style="font-size:1rem">All Monitored Drugs</div>
+        <div class="card-sub">Click a card to see detailed price history</div>
+      </div>
+      <div class="flex gap-8">
+        <button class="tab-btn active" onclick="filterDrugs('all', this)">All</button>
+        <button class="tab-btn" onclick="filterDrugs('critical', this)">Critical</button>
+        <button class="tab-btn" onclick="filterDrugs('warning', this)">Warning</button>
+        <button class="tab-btn" onclick="filterDrugs('positive', this)">Savings</button>
+      </div>
+    </div>
+    <div class="drug-grid" id="drug-grid">
+      <div class="drug-card skeleton" style="height:160px"></div>
+      <div class="drug-card skeleton" style="height:160px"></div>
+      <div class="drug-card skeleton" style="height:160px"></div>
+      <div class="drug-card skeleton" style="height:160px"></div>
+    </div>
+
+  </main>
+</div>
+
+<script src="nav.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script src="app.js"></script>
+<script>
+  let allDrugs = [];
+  initDrugs().then(drugs => { allDrugs = drugs; });
+
+  function filterDrugs(filter, btn) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const filtered = filter === 'all' ? allDrugs : allDrugs.filter(d => d.severity === filter);
+    renderDrugCards(filtered);
+  }
+</script>
+</body>
+</html>
